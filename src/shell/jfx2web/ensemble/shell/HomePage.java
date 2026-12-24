@@ -16,7 +16,7 @@ final class HomePage {
         var running = Catalogue.ALL.stream().filter(Entry::runs).count();
         all.add(Part.of(section(class_(hero_.getClassName()),
             h1("JavaFX samples, running in your browser"),
-            p("This is Ensemble, JavaFX's own demo app. " + running + " of its samples run here through jfx2web: the Java source is the original, only the imports are changed."),
+            p("This is Ensemble, JavaFX's own demo app. " + running + " of its samples run here through jfx2web: the Java source is the original, with only its imports and the way it finds its files changed. Every sample shows which lines that was."),
             p(class_(keys_.getClassName()), kbd("/"), " search ", kbd("n"), " next sample ", kbd("p"), " previous ", kbd("h"), " home"))));
         all.add(Tiles.heading("A good start"));
         all.add(Tiles.of(Entry.at(Catalogue.FEATURED.split(" "))));

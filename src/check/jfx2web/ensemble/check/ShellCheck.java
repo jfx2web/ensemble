@@ -92,6 +92,7 @@ final class ShellCheck {
         tab.ask("history.back()");
         check(tab, "back to the results", "document.querySelectorAll('.tile').length > 1 && document.getElementById('search').value === 'pie'");
         tab.key("/");
+        check(tab, "/ goes back to the search", "document.activeElement.id === 'search'");
         tab.key("Enter");
         check(tab, "Enter in the search opens the best", "!!document.querySelector('.stage iframe') && " + TITLE + "?.includes('Pie')");
         var before = tab.ask(TITLE).asText();

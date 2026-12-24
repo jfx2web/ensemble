@@ -2,7 +2,7 @@
 
 JavaFX's own demo app, Ensemble, in the browser: https://jfx2web.github.io/ensemble
 
-Its samples are the original Java sources. Only their imports are changed, from `javafx.scene...` to `jfx2web...`, and the page of each sample shows which lines that was. [TeaVM](https://teavm.org) compiles them to JavaScript, and [jfx2web](https://github.com/jfx2web/jfx2web) gives them JavaFX's controls, layouts, charts and look.
+Its samples are the original Java sources. Only their imports are changed, from `javafx.scene...` to `jfx2web...`, and how they find files beside a class; the page of each sample shows which lines that was. [TeaVM](https://teavm.org) compiles them to JavaScript, and [jfx2web](https://github.com/jfx2web/jfx2web) gives them JavaFX's controls, layouts, charts and look.
 
 Everything here is Java: the samples, the page around them, the router, the build and the checks. The HTML is made with [luvml](https://github.com/luvml/luvml), the CSS with [luvs](https://github.com/luvml/luvs).
 
