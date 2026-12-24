@@ -105,6 +105,7 @@ final class ShellCheck {
         check(tab, "s: the source", "document.activeElement.id === 'source' && scrollY > 0");
         tab.key("r");
         check(tab, "r: into the running sample", "document.activeElement.id === 'running'");
+        tab.until("!!document.querySelector('.stage iframe')?.contentDocument?.body?.dataset.playing", 15000); // before that it hears no key
         tab.key("Escape");
         check(tab, "Escape: out of it", "document.activeElement.id !== 'running'");
         tab.key("h");

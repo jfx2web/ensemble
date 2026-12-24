@@ -20,10 +20,14 @@ router.go(Route.of("sample", "charts/bar/chart"));                // ?sample=cha
 
 ## Build it
 
-You need JDK 25, Maven, and clones of [openjdk/jfx](https://github.com/openjdk/jfx) (for the samples), jfx2web and luvsfx.
+You need JDK 25, Maven, a POSIX shell (on Windows, Git Bash), and Chrome for the checks. Clone these beside each other; where they are elsewhere, set `ENSEMBLE_SRC` (Ensemble8's `src/samples`), `JFX2WEB_SRC` and `COMPONENTS_SRC`.
 
 ```sh
-export ENSEMBLE_SRC=<jfx>/apps/samples/Ensemble8/src/samples JFX2WEB_SRC=<jfx2web> LUVSFX_SRC=<luvsfx>
+git clone --depth 1 https://github.com/openjdk/jfx     # the samples
+git clone https://github.com/jfx2web/jfx2web
+git clone https://github.com/jfx2web/components
+git clone https://github.com/jfx2web/ensemble
+cd ensemble
 bash build.sh                     # the site, in target/site; only what changed is compiled again
 bash build.sh charts              # compile only the samples whose path matches
 bash check.sh Server target/site  # serve it on this machine

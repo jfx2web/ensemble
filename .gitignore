@@ -15,7 +15,7 @@ buildNumber.properties
 .mvn
 
 # Gradle build directories
-build/
+/build/
 .gradle/
 gradle/
 gradlew
