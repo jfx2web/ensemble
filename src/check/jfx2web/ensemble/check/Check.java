@@ -70,6 +70,7 @@ final class Check {
     private static boolean link(Tab tab, String path) { return tab.is("!!document.querySelector('.side a[href=\"?sample=" + path + "\"]')"); }
 
     private static void press(Tab tab, String element) {
+        if (!tab.until("!!(" + element + ")", 8000)) throw new IllegalStateException("not on the page: " + element);
         var at = tab.ask("(() => { const e = " + element + "; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.x + 40, r.y + r.height / 2]; })()");
         tab.press(at.get(0).asDouble(), at.get(1).asDouble());
     }
