@@ -45,7 +45,7 @@ public final class Shell extends Application {
         menu.getStyleClass().add(menu_.getClassName());
         return new Part(bar_, all -> header(all),
             menu,
-            Part.of(a(class_(brand_.getClassName()), href("./"), img(src("logo.svg"), alt(""), width("32"), height("32")), span("Ensemble"))),
+            Part.of(a(class_(brand_.getClassName()), href("./"), img(src("favicon.png"), alt(""), width("32"), height("32")), span("Ensemble"))),
             button("Back", "\u2190", router::back), button("Forward", "\u2192", router::forward), search);
     }
 
