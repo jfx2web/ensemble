@@ -21,6 +21,7 @@ final class SamplePage {
         all.add(Part.of(h1(entry.name())));
         all.add(Part.of(p(class_(about_.getClassName()), entry.about())));
         if (!entry.note().isEmpty()) all.add(Part.of(p(class_(note_.getClassName()), entry.note())));
+        if (!entry.hint().isEmpty()) all.add(Part.of(p(class_(hint_.getClassName()), entry.hint())));
         if (entry.runs()) {
             var frame = new Frame(entry);
             var real = new CheckBox("Real size");

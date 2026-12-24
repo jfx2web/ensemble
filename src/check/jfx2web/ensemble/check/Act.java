@@ -38,6 +38,16 @@ interface Act {
     static Act click(String text, int wait) { return then(hand -> hand.click(text, null) ? null : "nothing to click: " + text, wait); }
     static Act on(String selector) { return then(hand -> hand.click(null, selector) ? null : "no " + selector, 300); }
     static Act at(double right, double down) { return then(hand -> { var p = hand.middle(right, down); hand.tab.press(p[0], p[1]); return null; }, 300); }
+    /** The mouse wheel over a point given from the middle. */
+    static Act scroll(double right, double down) {
+        return then(hand -> {
+            var p = hand.middle(right, down);
+            hand.tab.mouse("mouseMoved", p[0], p[1], 0);
+            hand.tab.send("Input.dispatchMouseEvent", "type", "mouseWheel", "x", p[0], "y", p[1], "deltaX", 0, "deltaY", 40);
+            return null;
+        }, 300);
+    }
+
     static Act keys(String... names) { return then(hand -> { for (var name : names) hand.tab.key(name); return null; }, 250); }
 
     static Act drag(String selector, double right, double down) {

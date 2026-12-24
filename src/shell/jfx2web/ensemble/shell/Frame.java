@@ -45,6 +45,11 @@ final class Frame {
     private void told(String message) {
         var said = message.split("\\|", 5);
         if (said.length < 5 || !said[1].endsWith("/" + entry.page())) return;
+        if (said[0].equals("left")) {
+            Window.current().focus();
+            Page.focus("page");
+            return;
+        }
         if (said[0].equals("error")) {
             area.show(Part.of(p(class_(note_.getClassName()), "This sample stopped with an error: " + said[4])));
             return;

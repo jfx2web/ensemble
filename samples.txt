@@ -1,4 +1,4 @@
-# What is said about single samples: left out of the public page, shown first on the home page, or a note on its page.
+# What is said about single samples: left out of the public page, shown first on the home page, a note on its page about what does not work, or a hint how to use it.
 without controls/text/textflow shows a company's logo
 
 featured graphics2d/displayshelf
@@ -18,6 +18,14 @@ note graphics3d/xylophone Does not run here: jfx2web has no 3D yet.
 note language/swing Does not run here: it puts JavaFX inside a Swing window, and a browser has no Swing.
 note language/fxml Does not run here yet: FXML files have to be turned into Java when building, and that step is not written.
 note controls/webview oracle.com does not allow other sites to show it in a frame, so the page stays empty. Type the address of a site that allows it.
-note media/streamingmediaplayer The controls of the player do not look as in JavaFX yet: the slider thumbs sit too low.
-note charts/area/audio The spectrum stays flat: the sound comes from another server, and a browser does not let a page read such a sound.
+note charts/area/audio The picture does not follow the sound: the sound comes from another server, which does not allow other sites to read it.
+note charts/bar/audio The bars do not follow the sound: the sound comes from another server, which does not allow other sites to read it.
 note media/audioclip The lighting is brighter than in JavaFX.
+
+hint graphics2d/brickbreaker Click on the background or press Enter to begin, and again to throw the ball. The bat follows the mouse and the arrow keys.
+hint graphics2d/bouncingballs Click a ball to let it go.
+hint scenegraph/events/gestureevent Made for a touch screen. With a mouse, turn the wheel over the square.
+hint scenegraph/events/keystrokemotion Click into the area, then type.
+hint media/audioclip Click a bar to hear it.
+hint media/overlaymediaplayer The controls appear while the mouse is over the video.
+hint charts/pie/drilldown Click a slice.

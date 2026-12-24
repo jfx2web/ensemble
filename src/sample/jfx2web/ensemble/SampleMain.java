@@ -4,7 +4,8 @@ import java.util.function.Supplier;
 import jfx2web.*;
 import org.teavm.jso.browser.*;
 import org.teavm.jso.core.JSString;
-import org.teavm.jso.dom.html.HTMLDocument;
+import org.teavm.jso.dom.events.KeyboardEvent;
+import org.teavm.jso.dom.html.*;
 
 /** One sample as a page of its own: centred, a resizable one as large as the window, a larger one scrolls. */
 public final class SampleMain extends Application {
@@ -22,10 +23,13 @@ public final class SampleMain extends Application {
             sample = maker.get();
             var holder = new StackPane(sample.content().make());
             holder.setId("sample");
-            holder.setStyle("width: 100vw; height: 100vh; overflow: auto; grid-template-columns: minmax(min-content, 1fr); grid-template-rows: minmax(min-content, 1fr)");
+            holder.setStyle("width: 100vw; height: 100vh; overflow: hidden; grid-template-columns: minmax(min-content, 1fr); grid-template-rows: minmax(min-content, 1fr)");
             stage.setScene(new Scene(holder));
             stage.show();
             Platform.runLater(this::play);
+            Window.current().addEventListener("resize", e -> room());
+            // out of the frame by the keyboard, unless the sample uses the key itself
+            Window.current().addEventListener("keydown", (KeyboardEvent e) -> { if ("Escape".equals(e.getKey())) tell("left", ""); });
         } catch (Throwable failure) {
             failed(failure);
         }
@@ -50,16 +54,22 @@ public final class SampleMain extends Application {
         failure.printStackTrace();
     }
 
+    /** The room the sample needs and does not have, 0 where it has it; only then it scrolls. What only looks larger, by an effect or a movement, does not count. */
+    private static int[] room() {
+        var all = HTMLDocument.current().getElementById("sample");
+        if (all == null || !(all.getFirstChild() instanceof HTMLElement content)) return new int[2];
+        int width = content.getOffsetWidth() > all.getClientWidth() ? content.getOffsetWidth() : 0, height = content.getOffsetHeight() > all.getClientHeight() ? content.getOffsetHeight() : 0;
+        all.getStyle().setProperty("overflow", width + height > 0 ? "auto" : "hidden");
+        return new int[] { width, height };
+    }
+
     /** On the body for the checks, and to the page around this one: "state|address|width|height|text". */
     private static void tell(String state, String text) {
-        var page = HTMLDocument.current();
-        page.getBody().setAttribute("data-" + state, text);
+        HTMLDocument.current().getBody().setAttribute("data-" + state, text);
+        var room = room();
         var around = Window.current().getParent();
         if (around == Window.current()) return;
-        var all = page.getElementById("sample");
-        // 0: it has the room it needs
-        int width = all == null || all.getScrollWidth() <= all.getClientWidth() ? 0 : all.getScrollWidth(), height = all == null || all.getScrollHeight() <= all.getClientHeight() ? 0 : all.getScrollHeight();
         var here = Location.current();
-        around.postMessage(JSString.valueOf(state + "|" + here.getPathName() + "|" + width + "|" + height + "|" + text), here.getProtocol() + "//" + here.getHost());
+        around.postMessage(JSString.valueOf(state + "|" + here.getPathName() + "|" + room[0] + "|" + room[1] + "|" + text), here.getProtocol() + "//" + here.getHost());
     }
 }

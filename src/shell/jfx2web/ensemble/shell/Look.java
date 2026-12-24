@@ -12,7 +12,7 @@ import luvs.*;
 /** The classes of the shell and their styles. The build writes them into the page: the program does not carry them. */
 enum Look implements CssClass {
     frame_, bar_, brand_, menu_, search_, side_, open_, category_, count_, sample_, here_, silent_, content_, hero_, keys_, tiles_, tile_, name_, badge_,
-    crumbs_, about_, note_, stage_, waiting_, tools_, around_, columns_, source_, files_, chosen_, code_, line_, new_, was_, comment_, string_, word_, mark_;
+    crumbs_, about_, note_, hint_, stage_, waiting_, tools_, around_, columns_, source_, files_, chosen_, code_, line_, new_, was_, comment_, string_, word_, mark_;
 
     enum Ink implements CssVariable { ink, soft, edge, paper, ground, night, bright, link }
 
@@ -85,6 +85,7 @@ enum Look implements CssClass {
             crumbs_.____(margin(ZERO, ZERO, px(4)), font_size(px(14)), color(Ink.soft)),
             about_.____(margin(ZERO, ZERO, px(16)), max_width(px(760)), color(Ink.soft)),
             note_.____(margin(ZERO, ZERO, px(16)), padding(px(10), px(14)), max_width(px(760)), background("#fff4d6"), color("#5c4000"), border_radius(px(8))),
+            hint_.____(margin(ZERO, ZERO, px(16)), padding(px(10), px(14)), max_width(px(760)), background("#e3f3f5"), color("#0b4650"), border_radius(px(8))),
             stage_.____(position(RELATIVE), height_("400px"), overflow(HIDDEN), background("#f4f4f4"), border(px(1), SOLID, Ink.edge), border_radius(px(10))),
             selector(".stage iframe").____(display(BLOCK), width_("100%"), height_("400px"), border(0), prop("transform-origin", "0 0")),
             waiting_.____(position(ABSOLUTE), prop("inset", "0"), margin(AUTO), opacity(0.5)),

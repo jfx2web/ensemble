@@ -4,7 +4,7 @@ import java.util.*;
 import jfx2web.router.Route;
 
 /** A sample as its javadoc describes it. {@code related}: paths; {@code api}: a line "Name address" per class. */
-record Entry(String path, String name, String category, String group, String about, boolean runs, String note, String related, String api) {
+record Entry(String path, String name, String category, String group, String about, boolean runs, String note, String hint, String related, String api) {
     private static final Map<String, Entry> BY_PATH = new HashMap<>();
 
     static { for (var entry : Catalogue.ALL) BY_PATH.put(entry.path, entry); }

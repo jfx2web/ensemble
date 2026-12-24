@@ -12,8 +12,10 @@ import java.util.zip.GZIPOutputStream;
 final class Server {
     private static final Map<String, String> TYPES = Map.ofEntries(Map.entry("html", "text/html"), Map.entry("js", "text/javascript"), Map.entry("css", "text/css"), Map.entry("txt", "text/plain; charset=utf-8"),
         Map.entry("png", "image/png"), Map.entry("jpg", "image/jpeg"), Map.entry("gif", "image/gif"), Map.entry("svg", "image/svg+xml"), Map.entry("wav", "audio/wav"), Map.entry("mp3", "audio/mpeg"), Map.entry("mp4", "video/mp4"));
+    /** Seconds; 0 while the site is being worked on: {@code -Dage=0}. */
+    private static final int AGE = Integer.getInteger("age", 600);
     private final Path folder;
-    private final Map<Path, byte[]> packed = new ConcurrentHashMap<>();
+    private final Map<String, byte[]> packed = new ConcurrentHashMap<>();
     final String address;
 
     Server(Path folder, int port) throws IOException {
@@ -46,11 +48,14 @@ final class Server {
             var type = TYPES.getOrDefault(name.substring(name.lastIndexOf('.') + 1).toLowerCase(), "application/octet-stream");
             var headers = exchange.getResponseHeaders();
             headers.set("content-type", type);
-            headers.set("cache-control", "max-age=600");
+            headers.set("cache-control", "max-age=" + AGE);
             byte[] body;
             if (type.startsWith("text") || type.contains("svg")) {
                 headers.set("content-encoding", "gzip");
-                body = packed.computeIfAbsent(file, Server::pack);
+                {
+                    var known = file;
+                    body = packed.computeIfAbsent(file + "@" + Files.getLastModifiedTime(file), f -> pack(known));
+                }
             } else body = Files.readAllBytes(file);
             exchange.sendResponseHeaders(200, body.length == 0 ? -1 : body.length);
             exchange.getResponseBody().write(body);
