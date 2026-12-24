@@ -13,7 +13,7 @@ public final class Shell extends Application {
     private final Router router = new Router();
     private final TextField search = new TextField();
     private final Side side = new Side();
-    private final Part page = new Part(content_, all -> luvml.E.main(id("page"), tabindex("-1"), all));
+    private final Part page = new Part(content_, all -> luvml.E.main(tabindex("-1"), all));
     private Stage stage;
     private Entry shown;
 
@@ -22,6 +22,7 @@ public final class Shell extends Application {
     @Override
     public void start(Stage stage) {
         this.stage = stage;
+        page.setId("page");
         var frame = Part.box(frame_, bar(), side, page);
         var scene = new Scene(frame);
         scene.setOnKeyPressed(this::key);
@@ -95,7 +96,8 @@ public final class Shell extends Application {
         }
         if (Page.typing()) return;
         switch (e.getText()) {
-            case "/" -> { e.consume(); Page.focus("search"); }
+            // afterwards: the key itself is not to be typed there
+            case "/" -> Platform.runLater(() -> Page.focus("search"));
             case "n" -> router.go((shown == null ? Catalogue.ALL.get(0) : shown.next(1)).route());
             case "p" -> { if (shown != null) router.go(shown.next(-1).route()); }
             case "h" -> router.go(Route.HOME);

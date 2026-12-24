@@ -9,6 +9,8 @@ import java.util.regex.Pattern;
 /** The main action of every sample that has one. */
 final class Acts {
     private static final Pattern RUNNING = Pattern.compile("^animation|^charts/(line/stock|scatter/animated)|^controls/progressindicator|^graphics2d/(canvas|colorfulcircles|digitalclock|gauge)");
+    /** The films come from a slow server. */
+    private static final Act PLAYS = soon("[...page.querySelectorAll('video')].some(v => v.currentTime > 0)", 25000, "it plays");
     private static final Map<String, Act> ALL = Map.ofEntries(
         entry("animation/timeline", all(click("Start"), moves(), click("Stop"))),
         entry("charts/pie/drilldown", changes(all(on(".chart-pie"), Act.wait(1200)))),
@@ -46,7 +48,7 @@ final class Acts {
         entry("controls/treeview", changes(click("Child Node 1"))),
         entry("controls/webview", all(on("input"), keys("x"))),
         entry("graphics2d/bouncingballs", all(at(-140, -90), moves())),
-        entry("graphics2d/brickbreaker", all(at(0, 330), Act.wait(3000), at(0, 330), moves())),
+        entry("graphics2d/brickbreaker", all(at(0, 330), Act.wait(3000), at(0, 330), Act.wait(300), at(0, 250), moves())),
         entry("graphics2d/calc", changes(at(-70, 30))),
         entry("graphics2d/displayshelf", changes(all(at(200, 0), Act.wait(700)))),
         entry("graphics2d/puzzle", all(changes(click("Shuffle", 1300)), changes(click("Solve", 1300)))),
@@ -58,8 +60,9 @@ final class Acts {
         entry("language/stringbinding", all(on("input"), changes(keys("7")))),
         entry("layout/anchorpane", changes(click("Submit"))), entry("layout/borderpane", changes(click("left"))), entry("layout/gridpane", changes(click("Help"))),
         entry("layout/hbox", all(on("input"), changes(keys("abc")))), entry("layout/tilepane", changes(click("button3"))), entry("layout/vbox", changes(click("Lunch"))),
-        entry("media/advancedmedia", all(Act.wait(1500), so("page.querySelector('video, audio') !== null", "a player"), on(".hbox > .button:first-child"), Act.wait(500), so("[...page.querySelectorAll('video, audio')].some(v => v.currentTime > 0)", "it plays"))),
-        entry("media/overlaymediaplayer", all(Act.wait(1500), so("page.querySelector('video, audio') !== null", "a player"), on("button"), Act.wait(1500), so("[...page.querySelectorAll('video, audio')].some(v => v.currentTime > 0)", "it plays"))),
+        entry("media/advancedmedia", all(PLAYS, on(".hbox > .button:first-child"), so("[...page.querySelectorAll('video')].every(v => v.paused)", "the button pauses it"),
+            click("Full Screen", 1500), so("!!page.fullscreenElement", "full screen"), click("Full Screen", 1500), so("!page.fullscreenElement && !!page.querySelector('#sample video')", "back in its place"))),
+        entry("media/overlaymediaplayer", PLAYS), entry("media/streamingmediaplayer", all(PLAYS, on("#pause-button"), so("[...page.querySelectorAll('video')].every(v => v.paused)", "the button pauses it"))),
         entry("media/audioclip", at(-270, 0)),
         entry("scenegraph/advancedstage", all(click("Create a Stage", 600), shows("Close me"))),
         entry("scenegraph/events/gestureevent", changes(scroll(-120, -35))),

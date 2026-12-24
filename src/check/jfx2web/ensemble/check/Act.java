@@ -34,6 +34,13 @@ interface Act {
     static Act moves() { return hand -> hand.moves(400) ? null : "nothing moves"; }
     static Act shows(String text) { return hand -> hand.place(text, null) == null ? "no " + text : null; }
     static Act so(String expression, String name) { return hand -> hand.is(expression) ? null : "not so: " + name; }
+    static Act soon(String expression, int milliseconds, String name) {
+        return hand -> {
+            for (var end = System.currentTimeMillis() + milliseconds; System.currentTimeMillis() < end; sleep(200)) if (hand.is(expression)) return null;
+            return "not so: " + name;
+        };
+    }
+
     static Act click(String text) { return click(text, 300); }
     static Act click(String text, int wait) { return then(hand -> hand.click(text, null) ? null : "nothing to click: " + text, wait); }
     static Act on(String selector) { return then(hand -> hand.click(null, selector) ? null : "no " + selector, 300); }
