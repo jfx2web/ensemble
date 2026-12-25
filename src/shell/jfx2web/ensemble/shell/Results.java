@@ -1,9 +1,11 @@
 package jfx2web.ensemble.shell;
 
+import javafx.scene.Node;
+
 import static luvml.E.*;
 
 import java.util.*;
-import jfx2web.Node;
+import javafx.scene.Node;
 
 /** The samples that fit what is typed in the search field, the best first. */
 final class Results {

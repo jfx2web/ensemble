@@ -1,5 +1,12 @@
 package jfx2web.ensemble;
 
+import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.scene.Scene;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
+import jfx2web.Theme;
+
 import java.util.function.Supplier;
 import jfx2web.*;
 import org.teavm.jso.browser.*;

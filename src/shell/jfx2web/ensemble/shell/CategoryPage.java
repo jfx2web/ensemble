@@ -1,9 +1,11 @@
 package jfx2web.ensemble.shell;
 
+import javafx.scene.Node;
+
 import static luvml.E.*;
 
 import java.util.*;
-import jfx2web.Node;
+import javafx.scene.Node;
 
 /** A category: its samples, under their groups where it has any. */
 final class CategoryPage {

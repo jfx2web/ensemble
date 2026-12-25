@@ -1,11 +1,22 @@
 package jfx2web.ensemble.shell;
 
+import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
+import javafx.scene.control.Tooltip;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.stage.Stage;
+
 import static jfx2web.ensemble.shell.Look.*;
 import static luvml.A.*;
 import static luvml.E.*;
 
 import jfx2web.*;
-import jfx2web.Button;
+import javafx.scene.control.Button;
 import jfx2web.router.*;
 
 /** The page around the samples: categories at the side, search, back and forward above, and what the address asks for. */

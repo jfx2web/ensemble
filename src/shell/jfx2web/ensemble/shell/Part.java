@@ -1,5 +1,8 @@
 package jfx2web.ensemble.shell;
 
+import javafx.scene.Node;
+import javafx.scene.layout.Region;
+
 import static luvml.E.*;
 
 import java.util.function.Function;
@@ -35,5 +38,5 @@ final class Part extends Region {
     public javafx.collections.ObservableList<Node> getChildren() { return super.getChildren(); }
 
     @Override
-    protected MutableElement_I<?> render() { return make.apply(childrenFragment()); }
+    protected MutableElement_I<?> web_render() { return make.apply(web_childrenFragment()); }
 }

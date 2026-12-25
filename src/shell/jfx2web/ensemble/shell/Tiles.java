@@ -1,11 +1,13 @@
 package jfx2web.ensemble.shell;
 
+import javafx.scene.Node;
+
 import static jfx2web.ensemble.shell.Look.*;
 import static luvml.A.*;
 import static luvml.E.*;
 
 import java.util.List;
-import jfx2web.Node;
+import javafx.scene.Node;
 import luvml.Frags;
 
 /** Samples as links with their pictures. */

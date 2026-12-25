@@ -1,5 +1,8 @@
 package jfx2web.ensemble.shell;
 
+import javafx.scene.Node;
+import javafx.scene.control.CheckBox;
+
 import static jfx2web.ensemble.shell.Look.*;
 import static luvml.A.*;
 import static luvml.E.*;

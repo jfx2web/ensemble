@@ -1,6 +1,8 @@
 package jfx2web.ensemble;
 
-import jfx2web.Parent;
+import javafx.scene.Parent;
+
+import javafx.scene.Parent;
 
 /** What Ensemble calls on a sample: createContent, then play and, on leaving, stop. */
 public record Sample(Content content, Action play, Action stop) {

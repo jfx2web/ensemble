@@ -1,5 +1,9 @@
 package jfx2web.ensemble.shell;
 
+import javafx.application.Platform;
+import javafx.scene.Node;
+import javafx.scene.layout.Region;
+
 import static jfx2web.ensemble.shell.Look.*;
 import static luvml.A.*;
 import static luvml.E.*;
@@ -27,7 +31,7 @@ final class Side extends Region {
     }
 
     @Override
-    protected luvx.mutable.MutableElement_I<?> render() { return nav(ariaLabel("Categories"), childrenFragment()); }
+    protected luvx.mutable.MutableElement_I<?> web_render() { return nav(ariaLabel("Categories"), web_childrenFragment()); }
 
     void here(String category, Entry sample) {
         if (!Objects.equals(category, open)) {

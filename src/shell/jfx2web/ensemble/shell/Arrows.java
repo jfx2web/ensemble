@@ -1,8 +1,10 @@
 package jfx2web.ensemble.shell;
 
+import javafx.scene.input.KeyCode;
+
 import static jfx2web.ensemble.shell.Look.*;
 
-import jfx2web.KeyCode;
+import javafx.scene.input.KeyCode;
 import org.teavm.jso.dom.html.*;
 
 /** The arrow keys go from a link to the nearest one in that direction: among the tiles, or at the side. */
