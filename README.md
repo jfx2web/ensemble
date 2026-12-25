@@ -2,7 +2,7 @@
 
 JavaFX's own demo app, Ensemble, in the browser: https://jfx2web.github.io/ensemble
 
-Its samples are the original Java sources. Only their imports are changed, from `javafx.scene...` to `jfx2web...`, and how they find files beside a class; the page of each sample shows which lines that was. [TeaVM](https://teavm.org) compiles them to JavaScript, and [jfx2web](https://github.com/jfx2web/jfx2web) gives them JavaFX's controls, layouts, charts and look.
+Its samples are the original Java sources, not one line changed: they are compiled against [jfx2web](https://github.com/jfx2web/jfx2web) instead of OpenJFX, and [TeaVM](https://teavm.org) makes web pages of them. In `pom.xml` that is one dependency.
 
 Everything here is Java: the samples, the page around them, the router, the build and the checks. The HTML is made with [luvml](https://github.com/luvml/luvml), the CSS with [luvs](https://github.com/luvml/luvs).
 
@@ -20,12 +20,10 @@ router.go(Route.of("sample", "charts/bar/chart"));                // ?sample=cha
 
 ## Build it
 
-You need JDK 25, Maven, a POSIX shell (on Windows, Git Bash), and Chrome for the checks. Clone these beside each other; where they are elsewhere, set `ENSEMBLE_SRC` (Ensemble8's `src/samples`), `JFX2WEB_SRC` and `COMPONENTS_SRC`.
+You need JDK 25, Maven, a POSIX shell (on Windows, Git Bash), and Chrome for the checks. The samples come from a clone of OpenJFX beside this one; where it is elsewhere, set `ENSEMBLE_SRC` to Ensemble8's `src/samples`.
 
 ```sh
 git clone --depth 1 https://github.com/openjdk/jfx     # the samples
-git clone https://github.com/jfx2web/jfx2web
-git clone https://github.com/jfx2web/components
 git clone https://github.com/jfx2web/ensemble
 cd ensemble
 bash build.sh                     # the site, in target/site; only what changed is compiled again

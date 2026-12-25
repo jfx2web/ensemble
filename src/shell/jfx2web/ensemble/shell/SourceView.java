@@ -13,7 +13,7 @@ import java.util.*;
 import jfx2web.*;
 import luvml.Frags;
 
-/** The sample's Java files, coloured, with the lines that were changed for the web beside what they were. */
+/** The sample's Java files, coloured, as they are in OpenJFX. */
 final class SourceView {
     private static final String ORIGINAL = "https://github.com/openjdk/jfx/tree/master/apps/samples/Ensemble8/src/samples/java/ensemble/samples/";
     private final Entry entry;
@@ -29,7 +29,7 @@ final class SourceView {
         return Part.box(source_, Part.of(h2(id("source"), tabindex("-1"), "Source")), summary, files, code);
     }
 
-    /** First line: the script's compressed size. Then per file "@name" and its lines, each after a blank, + or -. */
+    /** First line: the script's compressed size. Then per file "@name" and its lines, each after a blank. */
     private void read(String text) {
         if (text == null) {
             summary.show(Part.of(p("The source could not be loaded.")));
@@ -38,18 +38,17 @@ final class SourceView {
         var parts = new LinkedHashMap<String, List<String>>();
         List<String> lines = null;
         var all = text.split("\n");
-        int changed = 0, count = 0;
+        var count = 0;
         for (var i = 1; i < all.length; i++) {
             var line = all[i];
             if (line.startsWith("@")) parts.put(line.substring(1), lines = new ArrayList<>());
             else if (lines != null) {
                 lines.add(line);
-                if (line.startsWith("+")) changed++;
-                if (!line.startsWith("-")) count++;
+                count++;
             }
         }
         var size = Integer.parseInt(all[0]);
-        summary.show(Part.of(p((entry.runs() ? changed + " of " + count + " lines changed for the web" : count + " lines")
+        summary.show(Part.of(p(count + " lines" + (entry.runs() ? ", not one changed for the web" : "")
             + (size > 0 ? ". The whole sample, with the parts of JavaFX it uses, is " + (size + 512) / 1024 + " KB compressed. " : ". "),
             a(href(ORIGINAL + entry.path()), target("_blank"), "The original in OpenJFX"))));
         parts.forEach((name, own) -> {
@@ -75,7 +74,7 @@ final class SourceView {
         var on = chosen_.getClassName();
         for (var button : buttons) button.getStyleClass().remove(on);
         chosen.getStyleClass().add(on);
-        shown = String.join("\n", lines.stream().filter(l -> !l.startsWith("-")).map(l -> l.isEmpty() ? l : l.substring(1)).toList()) + "\n";
+        shown = String.join("\n", lines.stream().map(l -> l.isEmpty() ? l : l.substring(1)).toList()) + "\n";
         if (copy != null) copy.setText("Copy");
         var java = new JavaColours();
         var from = java.licence(lines);

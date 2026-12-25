@@ -12,7 +12,7 @@ import luvs.*;
 /** The classes of the shell and their styles. The build writes them into the page: the program does not carry them. */
 enum Look implements CssClass {
     frame_, bar_, brand_, menu_, search_, side_, open_, category_, count_, sample_, here_, silent_, content_, hero_, keys_, tiles_, tile_, name_, badge_,
-    crumbs_, about_, note_, hint_, stage_, waiting_, tools_, around_, columns_, source_, files_, chosen_, code_, line_, new_, was_, comment_, string_, word_, mark_;
+    crumbs_, about_, note_, hint_, stage_, waiting_, tools_, around_, columns_, source_, files_, chosen_, code_, line_, comment_, string_, word_, mark_;
 
     enum Ink implements CssVariable { ink, soft, edge, paper, ground, night, bright, link }
 

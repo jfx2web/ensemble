@@ -3,7 +3,7 @@ Licences of what is on this site
 - The page around the samples and the jfx2web components: Apache License 2.0. Source: https://github.com/jfx2web
 - The look (modena) is converted from OpenJFX, and javafx.base is OpenJFX's own module, compiled into the pages. Both: GNU General Public License, version 2, with the Classpath exception. Source: https://github.com/jfx2web/components (modena), https://github.com/jfx2web/jfx2web (css) and https://github.com/openjdk/jfx
 - Parts of TeaVM's class library: Apache License 2.0, https://github.com/konsoletyper/teavm
-- The Ensemble samples in ensemble/, with their pictures and sounds, are from OpenJFX (apps/samples/Ensemble8). Only their imports and the way they look up their files were changed. Their licence:
+- The Ensemble samples in ensemble/, with their pictures and sounds, are from OpenJFX (apps/samples/Ensemble8). Their Java sources are unchanged. Their licence:
 
 Copyright (c) 2008, 2016, Oracle and/or its affiliates.
 All rights reserved. Use is subject to license terms.

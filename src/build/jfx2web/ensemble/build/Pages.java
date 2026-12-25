@@ -7,7 +7,7 @@ import luvx.Frag_I;
 
 /** The HTML files: the shell's page, and one small page for each sample. */
 final class Pages {
-    private static final String ABOUT = "Ensemble, JavaFX's demo app, running in the browser: the original Java samples, with only their imports and file lookups changed.";
+    private static final String ABOUT = "Ensemble, JavaFX's demo app, running in the browser: the original Java samples, not one line changed.";
 
     private Pages() {}
 

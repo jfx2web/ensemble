@@ -16,7 +16,7 @@ final class Pictures {
             var name = file.getFileName().toString();
             if (name.startsWith("preview") || !name.matches(".*\\.(png|jpg|jpeg|gif)")) continue;
             var picture = ImageIO.read(file.toFile());
-            if (picture != null) lines.append("        jfx2web.Resources.picture(\"").append(Disk.slashes(resources.relativize(file))).append("\", ").append(picture.getWidth()).append(", ").append(picture.getHeight()).append(");\n");
+            if (picture != null) lines.append("        jfx2web.start.Files.picture(\"").append(Disk.slashes(resources.relativize(file))).append("\", ").append(picture.getWidth()).append(", ").append(picture.getHeight()).append(");\n");
         }
         return lines.toString();
     }

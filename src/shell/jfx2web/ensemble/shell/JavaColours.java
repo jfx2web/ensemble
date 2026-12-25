@@ -22,16 +22,8 @@ final class JavaColours {
         return 0;
     }
 
-    /** A line after its sign: blank, + for new, - for what it was. */
-    Frag_I<?> line(String signed) {
-        var sign = signed.isEmpty() ? ' ' : signed.charAt(0);
-        var text = signed.isEmpty() ? "" : signed.substring(1);
-        var before = comment;
-        var words = words(text);
-        if (sign == '-') comment = before;
-        var look = sign == '+' ? new_ : sign == '-' ? was_ : null;
-        return div(class_(line_.getClassName()), Frags.if_(look != null, () -> class_(look.getClassName())), words);
-    }
+    /** A line after its blank. */
+    Frag_I<?> line(String line) { return div(class_(line_.getClassName()), words(line.isEmpty() ? "" : line.substring(1))); }
 
     private Frag_I<?> words(String text) {
         var all = Frags.frags();

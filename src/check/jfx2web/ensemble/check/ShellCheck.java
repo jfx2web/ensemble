@@ -47,7 +47,7 @@ final class ShellCheck {
         check(tab, "the tab says its name", "document.title.startsWith('Stopwatch')");
         check(tab, "its place at the side is marked", "document.querySelector('.side a.here')?.textContent === 'Stopwatch'");
         check(tab, "its source is shown", "document.querySelectorAll('.code .line').length > 50");
-        check(tab, "with the changed lines", "document.querySelectorAll('.code .line.new').length > 3 && document.querySelectorAll('.code .line.was').length > 3");
+        check(tab, "the source as it is in OpenJFX", "document.querySelector('.code').textContent.includes('import javafx.') && document.querySelector('.source').textContent.includes('not one changed')");
         press(tab, ".files button:nth-child(2)");
         check(tab, "another file of it", "document.querySelector('.files .chosen')?.textContent === 'Dial.java' && document.querySelector('.code').textContent.includes('class Dial')");
         press(tab, "aside a[href^='?sample']");

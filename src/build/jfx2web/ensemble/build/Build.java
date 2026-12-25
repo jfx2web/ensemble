@@ -3,7 +3,6 @@ package jfx2web.ensemble.build;
 import java.nio.file.*;
 import java.util.*;
 import java.util.regex.Pattern;
-import java.util.stream.Stream;
 
 /**
  * Builds the whole site into target/site: the shell, and every sample as a page of its own with its script and sources.
@@ -13,12 +12,8 @@ import java.util.stream.Stream;
 public final class Build {
     static final Path SITE = Path.of("target/site"), WORK = Path.of("target/work"), GEN = WORK.resolve("gen"), CLASSES = WORK.resolve("classes");
     static final Path
-        ENSEMBLE = from("ENSEMBLE_SRC", "../jfx/apps/samples/Ensemble8/src/samples"),
-        JFX2WEB = from("JFX2WEB_SRC", "../jfx2web"),
-        COMPONENTS = from("COMPONENTS_SRC", "../components");
-    private static final List<Path> LIBRARY = Stream.concat(Stream.of("css", "core").map(JFX2WEB::resolve),
-        Stream.of("modena", "graphics", "controls", "tables", "charts", "media").map(COMPONENTS::resolve)).map(module -> module.resolve("src/main")).toList();
-    private final Path originals = ENSEMBLE.resolve("java/ensemble/samples"), changed = GEN.resolve("ensemble/samples");
+        ENSEMBLE = from("ENSEMBLE_SRC", "../jfx/apps/samples/Ensemble8/src/samples");
+    private final Path originals = ENSEMBLE.resolve("java/ensemble/samples");
     private final Compiler compiler = new Compiler(CLASSES);
     private Settings settings;
     private List<Example> samples;
@@ -32,7 +27,7 @@ public final class Build {
         build.settings = new Settings(Path.of("samples.txt"));
         build.samples = Example.all(build.originals, build.settings.without.keySet());
         build.library();
-        build.rewrite();
+        build.compile();
         var made = build.scripts(Pattern.compile(args.length == 0 ? "" : args[0]));
         build.files();
         new ShellBuild(build.compiler, build.samples, build.settings, build.common).run();
@@ -48,36 +43,34 @@ public final class Build {
         System.exit(1);
     }
 
-    /** The library, its styles, the router and the page around a sample. */
+    /** The router and the page around a sample. The library is a jar, as for any app: see pom.xml. */
     private void library() throws Exception {
         var files = new ArrayList<Path>();
-        for (var module : LIBRARY) {
-            var sources = Disk.below(module.resolve("java"), ".java");
-            if (sources.isEmpty()) stop(List.<String[]>of(new String[] { module.toString(), "no sources here, see README.md" }));
-            files.addAll(sources);
-        }
         for (var folder : List.of("src/router", "src/sample")) files.addAll(Disk.below(Path.of(folder), ".java"));
-        common = Disk.hash(files);
+        var hashed = new ArrayList<>(files);
+        for (var jar : System.getProperty("java.class.path").split(java.io.File.pathSeparator)) if (jar.contains("jfx2web")) hashed.add(Path.of(jar));
+        common = Disk.hash(hashed);
         if (common.equals(Disk.readOr(WORK.resolve("common.txt"), ""))) return;
         Disk.delete(CLASSES);
         Files.createDirectories(CLASSES);
         var errors = compiler.java(files);
         if (!errors.isEmpty()) stop(errors);
-        for (var module : LIBRARY) if (Files.isDirectory(module.resolve("resources"))) Disk.copy(module.resolve("resources"), CLASSES);
         Files.deleteIfExists(WORK.resolve("samples.txt"));
         Disk.delete(SITE.resolve("ensemble"));
         Disk.write(WORK.resolve("common.txt"), common);
     }
 
-    /** The samples with only their imports changed, and a main class for each. One that javac refuses has a page that says so. */
-    private void rewrite() throws Exception {
+    /** The samples as they are, and a main class for each. One that cannot run has a page that says so. */
+    private void compile() throws Exception {
         Disk.delete(GEN);
-        for (var file : Disk.below(originals, ".java")) {
-            var name = Disk.slashes(originals.relativize(file));
-            if (settings.without.keySet().stream().noneMatch(p -> name.startsWith(p + "/"))) Disk.write(changed.resolve(name), Rewrite.java(Disk.read(file)));
+        var files = new ArrayList<Path>();
+        for (var sample : samples) {
+            sample.refused = settings.not.get(sample.path);
+            if (!sample.runs()) continue;
+            Disk.write(main(sample), mainClass(sample));
+            files.addAll(Disk.below(originals.resolve(sample.path), ".java"));
+            files.add(main(sample));
         }
-        for (var sample : samples) Disk.write(main(sample), mainClass(sample));
-        var files = new ArrayList<>(Disk.below(GEN, ".java"));
         var stamp = Disk.hash(files, common);
         var known = WORK.resolve("samples.txt");
         var before = Disk.readOr(known, "").split("\n");
@@ -90,7 +83,7 @@ public final class Build {
             for (var error : errors) for (var sample : samples) {
                 if (!sample.runs() || !error[0].contains("/ensemble/samples/" + sample.path + "/") && !error[0].endsWith("/" + main(sample).getFileName())) continue;
                 sample.refused = "javac: " + error[1];
-                files.removeAll(Disk.below(changed.resolve(sample.path), ".java"));
+                files.removeAll(Disk.below(originals.resolve(sample.path), ".java"));
                 files.remove(main(sample));
                 some = true;
             }
@@ -103,7 +96,7 @@ public final class Build {
 
     private String mainClass(Example sample) throws Exception {
         var sources = new StringBuilder();
-        for (var file : Disk.below(changed.resolve(sample.path), ".java")) sources.append(Disk.read(file));
+        for (var file : Disk.below(originals.resolve(sample.path), ".java")) sources.append(Disk.read(file));
         var waits = sources.indexOf("showAndWait") >= 0;
         return "package jfx2web.ensemble.run;\n\nimport jfx2web.ensemble.*;\n\n/** Written by the build. */\npublic final class " + sample.main().substring(sample.main().lastIndexOf('.') + 1)
             + " {\n    public static void main(String[] args) {\n" + (waits ? "        jfx2web.Waiting.allow();\n" : "") + Pictures.of(ENSEMBLE.resolve("resources"), sample, sources.toString()) + "        SampleMain.run(() -> {\n            var a = new " + sample.type
@@ -118,7 +111,7 @@ public final class Build {
         var stamps = new HashMap<String, String>();
         for (var sample : samples) {
             if (!sample.runs()) continue;
-            var own = new ArrayList<>(Disk.below(changed.resolve(sample.path), ".java"));
+            var own = new ArrayList<>(Disk.below(originals.resolve(sample.path), ".java"));
             own.add(main(sample));
             var stamp = Disk.hash(own, common);
             var script = SITE.resolve("run/" + sample.path + ".js");
@@ -164,11 +157,11 @@ public final class Build {
     /** The size of the script, then "@name" and the lines of each file, the main one first. */
     private String sources(Example sample) throws Exception {
         var out = new StringBuilder().append(sample.size).append('\n');
-        var files = new ArrayList<>(Disk.below(changed.resolve(sample.path), ".java"));
+        var files = new ArrayList<>(Disk.below(originals.resolve(sample.path), ".java"));
         files.sort(Comparator.comparing((Path f) -> !f.toString().endsWith("App.java")).thenComparing(Path::toString));
         for (var file : files) {
-            out.append('@').append(Disk.slashes(changed.resolve(sample.path).relativize(file))).append('\n');
-            for (var line : Rewrite.changes(Disk.read(originals.resolve(changed.relativize(file).toString())), Disk.read(file))) out.append(line).append('\n');
+            out.append('@').append(Disk.slashes(originals.resolve(sample.path).relativize(file))).append('\n');
+            for (var line : Disk.read(file).stripTrailing().split("\n", -1)) out.append(' ').append(line).append('\n');
         }
         return out.toString();
     }

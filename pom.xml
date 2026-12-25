@@ -11,10 +11,12 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <teavm.version>0.17.0</teavm.version>
     </properties>
+    <repositories>
+        <repository><id>central-snapshots</id><url>https://central.sonatype.com/repository/maven-snapshots/</url><releases><enabled>false</enabled></releases><snapshots><enabled>true</enabled></snapshots></repository>
+    </repositories>
     <dependencies>
-        <dependency><groupId>io.github.luvml</groupId><artifactId>luvtea-dom</artifactId><version>2.6</version></dependency>
-        <dependency><groupId>io.github.luvml</groupId><artifactId>luvs</artifactId><version>2.6</version></dependency>
-        <dependency><groupId>org.openjfx</groupId><artifactId>javafx-base</artifactId><version>25.0.2</version></dependency>
+        <!-- instead of OpenJFX: all that makes these samples web pages -->
+        <dependency><groupId>io.github.jfx2web</groupId><artifactId>jfx2web</artifactId><version>0.1-SNAPSHOT</version></dependency>
         <dependency><groupId>org.teavm</groupId><artifactId>teavm-classlib</artifactId><version>${teavm.version}</version></dependency>
         <dependency><groupId>org.teavm</groupId><artifactId>teavm-jso</artifactId><version>${teavm.version}</version></dependency>
         <dependency><groupId>org.teavm</groupId><artifactId>teavm-jso-apis</artifactId><version>${teavm.version}</version></dependency>

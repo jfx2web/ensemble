@@ -1,4 +1,4 @@
-# What is said about single samples: left out of the public page, shown first on the home page, a note on its page about what does not work, or a hint how to use it.
+# What is said about single samples: left out of the public page, shown first on the home page, one that does not run here and why, a note on its page about what does not work, or a hint how to use it.
 without controls/text/textflow shows a company's logo
 
 featured graphics2d/displayshelf
@@ -10,13 +10,13 @@ featured charts/pie/drilldown
 featured graphics2d/puzzle
 featured controls/datepicker
 
-note graphics3d/cube Does not run here: jfx2web has no 3D yet.
-note graphics3d/cubesystem Does not run here: jfx2web has no 3D yet.
-note graphics3d/simple3dbox Does not run here: jfx2web has no 3D yet.
-note graphics3d/sphere Does not run here: jfx2web has no 3D yet.
-note graphics3d/xylophone Does not run here: jfx2web has no 3D yet.
-note language/swing Does not run here: it puts JavaFX inside a Swing window, and a browser has no Swing.
-note language/fxml Does not run here yet: FXML files have to be turned into Java when building, and that step is not written.
+not graphics3d/cube Does not run here: jfx2web has no 3D yet.
+not graphics3d/cubesystem Does not run here: jfx2web has no 3D yet.
+not graphics3d/simple3dbox Does not run here: jfx2web has no 3D yet.
+not graphics3d/sphere Does not run here: jfx2web has no 3D yet.
+not graphics3d/xylophone Does not run here: jfx2web has no 3D yet.
+not language/swing Does not run here: it puts JavaFX inside a Swing window, and a browser has no Swing.
+not language/fxml Does not run here yet: FXML files have to be turned into Java when building, and that step is not written.
 note controls/webview oracle.com does not allow other sites to show it in a frame, so the page stays empty. Type the address of a site that allows it.
 note charts/area/audio The picture does not follow the sound: the sound comes from another server, which does not allow other sites to read it.
 note charts/bar/audio The bars do not follow the sound: the sound comes from another server, which does not allow other sites to read it.
